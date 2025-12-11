@@ -5,8 +5,8 @@ import java.util.UUID;
 
 public record OrderCreatedEvent(UUID orderId, String productId, int quantity, Instant occurredAt) {
 
-    public OrderCreatedEvent(Instant occurredAt){
-        this(occurredAt, Instant.now());
+    public OrderCreatedEvent(UUID orderId, String productId, int quantity){
+        this(orderId, productId, quantity, Instant.now());
     }
 
 }
