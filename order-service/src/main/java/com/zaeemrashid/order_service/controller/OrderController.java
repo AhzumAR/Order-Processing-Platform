@@ -17,36 +17,60 @@ import com.zaeemrashid.order_service.dto.CreateOrderRequest;
 import com.zaeemrashid.order_service.model.Order;
 import com.zaeemrashid.order_service.service.OrderService;
 
+/**
+ * Exposes HTTP endpoints for creating and retrieving orders.
+ * Assigns business logic to {@link OrderService}
+ */
 @RestController
 @RequestMapping("/orders")
 public class OrderController {
 
     private final OrderService orderService;
 
-    public OrderController(OrderService orderService){
+    public OrderController(OrderService orderService) {
         this.orderService = orderService;
     }
 
+    /**
+     * Creates a new order from the provided request payload.
+     * 
+     * @param request payload that contains order details {@link CreateOrderRequest}
+     * @return HTTP 201 with the order in the response body
+     */
     @PostMapping
-    public ResponseEntity<Order> createOrder(@RequestBody CreateOrderRequest request){
+    public ResponseEntity<Order> createOrder(@RequestBody CreateOrderRequest request) {
 
         Order createdOrder = orderService.createOrder(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdOrder);
     }
 
+    /**
+     * Retrieves an specified order by its unique id.
+     * 
+     * @param orderId UUID from the request path
+     * @return HTTP 200 OK with the order if the order was found, HTTP 404 if not
+     *         found
+     */
     @GetMapping("/{id}")
-    public ResponseEntity<Order> getOrder(@PathVariable("id") UUID orderId){
+    public ResponseEntity<Order> getOrder(@PathVariable("id") UUID orderId) {
         Optional<Order> retrievedOrder = orderService.getOrder(orderId);
 
-        if (retrievedOrder.isPresent()){return ResponseEntity.status(HttpStatus.OK).body(retrievedOrder.get());}
-        else{return ResponseEntity.status(HttpStatus.NOT_FOUND).build();}
+        if (retrievedOrder.isPresent()) {
+            return ResponseEntity.status(HttpStatus.OK).body(retrievedOrder.get());
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
     }
 
+    /**
+     * Retrieves all currently stored orders
+     * 
+     * @return HTTP 200 with a list of all the orders found
+     */
     @GetMapping
-    public ResponseEntity<List<Order>> getAllOrders(){
-        List <Order> retrievedOrder = orderService.getAllOrders();
+    public ResponseEntity<List<Order>> getAllOrders() {
+        List<Order> retrievedOrder = orderService.getAllOrders();
         return ResponseEntity.status(HttpStatus.OK).body(retrievedOrder);
     }
 
 }
-
