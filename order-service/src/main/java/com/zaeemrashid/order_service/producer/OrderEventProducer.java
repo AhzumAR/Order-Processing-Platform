@@ -3,6 +3,7 @@ package com.zaeemrashid.order_service.producer;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
+import com.zaeemrashid.order_service.constants.KafkaConstants;
 import com.zaeemrashid.order_service.event.OrderCreatedEvent;
 
 @Component
@@ -16,6 +17,6 @@ public class OrderEventProducer {
 
     public void sendOrderCreatedEvent(OrderCreatedEvent orderEvent) {
         String key = orderEvent.orderId().toString();
-        kafkaTemplate.send("order-created", key, orderEvent);
+        kafkaTemplate.send(KafkaConstants.ORDER_CREATED, key, orderEvent);
     }
 }
