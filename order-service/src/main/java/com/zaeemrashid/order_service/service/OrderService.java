@@ -10,16 +10,29 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Service;
 
 import com.zaeemrashid.order_service.dto.CreateOrderRequest;
+import com.zaeemrashid.order_service.event.OrderCreatedEvent;
 import com.zaeemrashid.order_service.model.Order;
+import com.zaeemrashid.order_service.producer.OrderEventProducer;
 
 @Service
 public class OrderService {
     private Map<UUID, Order> orders = new ConcurrentHashMap<>();
+    private final OrderEventProducer orderProducer;
+
+    public OrderService(OrderEventProducer oProducer) {
+        this.orderProducer = oProducer;
+    }
 
     public Order createOrder(CreateOrderRequest request){
 
         Order currOrder = new Order(request.getProductId(), request.getQuantity());
         orders.put(currOrder.getId(), currOrder);
+        OrderCreatedEvent orderCreatedEvent = new OrderCreatedEvent(
+                                                    currOrder.getId(), 
+                                                    currOrder.getProductId(), 
+                                                    currOrder.getQuantity()
+                                                );
+        orderProducer.sendOrderCreatedEvent(orderCreatedEvent);
         return currOrder;
     }
 

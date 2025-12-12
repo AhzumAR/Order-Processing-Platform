@@ -1,0 +1,21 @@
+package com.zaeemrashid.order_service.producer;
+
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Component;
+
+import com.zaeemrashid.order_service.event.OrderCreatedEvent;
+
+@Component
+public class OrderEventProducer {
+
+    private final KafkaTemplate<String, OrderCreatedEvent> kafkaTemplate;
+
+    public OrderEventProducer(KafkaTemplate<String, OrderCreatedEvent> kafkaTemplate){
+        this.kafkaTemplate = kafkaTemplate;
+    }
+
+    public void sendOrderCreatedEvent(OrderCreatedEvent orderEvent) {
+        String key = orderEvent.orderId().toString();
+        kafkaTemplate.send("order-created", key, orderEvent);
+    }
+}
