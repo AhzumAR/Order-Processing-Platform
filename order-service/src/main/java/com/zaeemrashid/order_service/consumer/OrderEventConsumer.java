@@ -4,6 +4,7 @@ import java.time.Instant;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
@@ -37,7 +38,7 @@ public class OrderEventConsumer {
     public OrderEventConsumer(CqlSession session) {
         this.session = session;
         this.selectInventoryByProductStmt = session.prepare(CassandraQueries.SELECT_INVENTORY_BY_PRODUCT);
-        this.allocateInventoryStmt = session.prepare(CassandraQueries.UPDATE_INVENTORY_ALLOCATION);
+        this.allocateInventoryStmt = session.prepare(CassandraQueries.UPDATE_INVENTORY_IF_MATCHES);
         this.setReservationStatusStmt = session.prepare(CassandraQueries.UPDATE_RESERVATION_STATUS);
         this.setReservationQuantityStmt = session.prepare(CassandraQueries.UPDATE_RESERVATION_QUANTITY);
         this.claimReservationStmt = session.prepare(CassandraQueries.INSERT_RESERVATION_CLAIM_IF_NOT_EXISTS);
@@ -78,30 +79,39 @@ public class OrderEventConsumer {
     }
 
     private ReservationOutcome processReservation(String orderId, String productId, int requestedQuantity) {
-        Row productInfo = getProductById(productId);
+        int totalAttempts = 3;
+        for (int attempt = 1; attempt <= totalAttempts; attempt++) {
+            log.info("Reserving order attempt={} for order={}", attempt, orderId);
 
-        if (productInfo == null) {
-            log.warn("Product ID does not exist in inventory : productId={}", productId);
-            updateReservationsStatus(orderId, CassandraConstants.REJECTED_INVALID_PRODUCT);
-            return ReservationOutcome.REJECTED_INVALID_PRODUCT;
+            Row productInfo = getProductById(productId);
+            if (productInfo == null) {
+                log.warn("Product ID does not exist in inventory : productId={}", productId);
+                updateReservationsStatus(orderId, CassandraConstants.REJECTED_INVALID_PRODUCT);
+                return ReservationOutcome.REJECTED_INVALID_PRODUCT;
+            }
+
+            int oldAvailable = productInfo.getInt("available_quantity");
+            int oldReserved = productInfo.getInt("reserved_quantity");
+
+            if (oldAvailable < requestedQuantity) {
+                log.warn("INSUFFICIENT_INVENTORY FOR ORDER_ID={}: Requested={}, Available={}", orderId,
+                        requestedQuantity,
+                        oldAvailable);
+                updateReservationsStatus(orderId, CassandraConstants.REJECTED_INSUFFICIENT_INVENTORY);
+                return ReservationOutcome.REJECTED_INSUFFICIENT_INVENTORY;
+            }
+
+            boolean applied = reserveInventory(productId, oldAvailable, oldReserved, requestedQuantity);
+            if (applied) {
+                updateReservationsStatus(orderId, CassandraConstants.RESERVED);
+                updateReservationsQuantity(orderId, requestedQuantity);
+                return ReservationOutcome.RESERVED;
+            }
         }
-        int available = productInfo.getInt("available_quantity");
-
-        if (available < requestedQuantity) {
-            log.warn("INSUFFICIENT_INVENTORY FOR ORDER_ID={}: Requested={}, Available={}", orderId, requestedQuantity,
-                    available);
-            updateReservationsStatus(orderId, CassandraConstants.REJECTED_INSUFFICIENT_INVENTORY);
-            return ReservationOutcome.REJECTED_INSUFFICIENT_INVENTORY;
-        }
-
-        int newAvailable = available - requestedQuantity;
-        int newReserved = productInfo.getInt("reserved_quantity") + requestedQuantity;
-
-        reserveInventory(productId, newAvailable, newReserved);
-
-        updateReservationsStatus(orderId, CassandraConstants.RESERVED);
-        updateReservationsQuantity(orderId, requestedQuantity);
-        return ReservationOutcome.RESERVED;
+        log.warn("Reservation attempts faild after {} attempts for product={} | order={}", totalAttempts, productId,
+                orderId);
+        updateReservationsStatus(orderId, CassandraConstants.REJECTED_ATTEMPTS);
+        return ReservationOutcome.REJECTED_FAILED_ATTEMPTS;
     }
 
     private Row getProductById(String productId) {
@@ -110,9 +120,14 @@ public class OrderEventConsumer {
         return result.one();
     }
 
-    private void reserveInventory(String productId, int available, int reserved) {
-        BoundStatement statement = allocateInventoryStmt.bind(reserved, available, productId);
-        session.execute(statement);
+    private boolean reserveInventory(String productId, int oldAvailable, int oldReserved, int requestedQuantity) {
+        int newAvailable = oldAvailable - requestedQuantity;
+        int newReserved = oldReserved + requestedQuantity;
+        BoundStatement statement = allocateInventoryStmt.bind(newReserved, newAvailable, productId, oldAvailable,
+                oldReserved);
+        ResultSet result = session.execute(statement);
+        Row row = result.one();
+        return row != null && Boolean.TRUE.equals(row.getBoolean("[applied]"));
     }
 
     private void updateReservationsStatus(String orderId, String status) {
