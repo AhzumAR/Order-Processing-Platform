@@ -10,4 +10,5 @@ public final class CassandraConstants {
     public static final String REJECTED_INSUFFICIENT_INVENTORY = "REJECTED_INSUFFICIENT_INVENTORY";
     public static final String RELEASED = "RELEASED";
     public static final String CONFIRMED = "CONFIRMED";
+    public static final String REJECTED_INVALID_PRODUCT = "REJECTED_INVALID_PRODUCT";
 }
