@@ -27,7 +27,7 @@ public class OrderEventProducer {
      * @param orderEvent event payload containing order creation details
      */
     public void sendOrderCreatedEvent(OrderCreatedEvent orderEvent) {
-        String key = orderEvent.orderId().toString();
+        String key = orderEvent.orderId() != null ? orderEvent.orderId().toString() : "";
         kafkaTemplate.send(KafkaConstants.ORDER_CREATED, key, orderEvent);
     }
 }
