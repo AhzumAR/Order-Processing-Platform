@@ -26,21 +26,51 @@ import com.zaeemrashid.order_service.event.OrderCreatedEvent;
 public class OrderEventConsumer {
 
     private final CqlSession session;
+<<<<<<< HEAD
     private final PreparedStatement selectInventoryByProductStmt;
     private final PreparedStatement allocateInventoryStmt;
     private final PreparedStatement setReservationStatusStmt;
     private final PreparedStatement setReservationQuantityStmt;
     private final PreparedStatement claimReservationStmt;
+=======
+    PreparedStatement selectInventoryByProductStmt;
+    PreparedStatement allocateInventoryStmt;
+    PreparedStatement setReservationStatusStmt;
+    PreparedStatement setReservationQuantityStmt;
+>>>>>>> 842b7e8 (chore: refactor OrderEventConsumer and decoupled dependant functions)
 
     private static final Logger log = LoggerFactory.getLogger(OrderEventConsumer.class);
 
     public OrderEventConsumer(CqlSession session) {
         this.session = session;
+<<<<<<< HEAD
         this.selectInventoryByProductStmt = session.prepare(CassandraQueries.SELECT_INVENTORY_BY_PRODUCT);
         this.allocateInventoryStmt = session.prepare(CassandraQueries.UPDATE_INVENTORY_ALLOCATION);
         this.setReservationStatusStmt = session.prepare(CassandraQueries.UPDATE_RESERVATION_STATUS);
         this.setReservationQuantityStmt = session.prepare(CassandraQueries.UPDATE_RESERVATION_QUANTITY);
         this.claimReservationStmt = session.prepare(CassandraQueries.INSERT_RESERVATION_CLAIM_IF_NOT_EXISTS);
+=======
+        this.selectInventoryByProductStmt = session.prepare(
+                "SELECT available_quantity, reserved_quantity FROM order_processing.inventory_by_product WHERE product_id = ?");
+        this.allocateInventoryStmt = session.prepare(
+                "UPDATE inventory_by_product " +
+                        "SET reserved_quantity = ?, " +
+                        "available_quantity = ?, " +
+                        "updated_at = toTimestamp(now()) " +
+                        "WHERE product_id = ? ");
+
+        this.setReservationStatusStmt = session.prepare(
+                "UPDATE reservations_by_order " +
+                        "SET status = ?, " +
+                        "updated_at = toTimestamp(now()) " +
+                        "WHERE order_id = ? ");
+
+        this.setReservationQuantityStmt = session.prepare(
+                "UPDATE reservations_by_order " +
+                        "SET reserved_quantity = ?, " +
+                        "updated_at = toTimestamp(now()) " +
+                        "WHERE order_id = ? ");
+>>>>>>> 842b7e8 (chore: refactor OrderEventConsumer and decoupled dependant functions)
     }
 
     /**
