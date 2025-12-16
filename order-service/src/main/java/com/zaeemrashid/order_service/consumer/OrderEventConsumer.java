@@ -4,7 +4,6 @@ import java.time.Instant;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
@@ -18,6 +17,7 @@ import com.zaeemrashid.order_service.constants.CassandraQueries;
 import com.zaeemrashid.order_service.constants.KafkaConstants;
 import com.zaeemrashid.order_service.dto.ReservationOutcome;
 import com.zaeemrashid.order_service.event.OrderCreatedEvent;
+import com.zaeemrashid.order_service.repository.ReservationRepository;
 
 /**
  * Consumes order-created events published to Kafka.
@@ -27,21 +27,17 @@ import com.zaeemrashid.order_service.event.OrderCreatedEvent;
 public class OrderEventConsumer {
 
     private final CqlSession session;
+    private final ReservationRepository reservationRepository;
     private final PreparedStatement selectInventoryByProductStmt;
     private final PreparedStatement allocateInventoryStmt;
-    private final PreparedStatement setReservationStatusStmt;
-    private final PreparedStatement setReservationQuantityStmt;
-    private final PreparedStatement claimReservationStmt;
 
     private static final Logger log = LoggerFactory.getLogger(OrderEventConsumer.class);
 
-    public OrderEventConsumer(CqlSession session) {
+    public OrderEventConsumer(CqlSession session, ReservationRepository reservationRepository) {
         this.session = session;
+        this.reservationRepository = reservationRepository;
         this.selectInventoryByProductStmt = session.prepare(CassandraQueries.SELECT_INVENTORY_BY_PRODUCT);
         this.allocateInventoryStmt = session.prepare(CassandraQueries.UPDATE_INVENTORY_IF_MATCHES);
-        this.setReservationStatusStmt = session.prepare(CassandraQueries.UPDATE_RESERVATION_STATUS);
-        this.setReservationQuantityStmt = session.prepare(CassandraQueries.UPDATE_RESERVATION_QUANTITY);
-        this.claimReservationStmt = session.prepare(CassandraQueries.INSERT_RESERVATION_CLAIM_IF_NOT_EXISTS);
     }
 
     /**
@@ -68,16 +64,6 @@ public class OrderEventConsumer {
         log.info("ORDER OUTCOME : {}", outcome);
     }
 
-    private boolean tryClaimOrder(String orderId, String productId, int requestedQuantity, Instant occurredAt) {
-        BoundStatement statement = claimReservationStmt.bind(orderId, productId, requestedQuantity, 0,
-                CassandraConstants.PROCESSING, occurredAt);
-        ResultSet result = session.execute(statement);
-        Row row = result.one();
-
-        boolean applied = row != null && Boolean.TRUE.equals(row.getBoolean("[applied]"));
-        return applied;
-    }
-
     private ReservationOutcome processReservation(String orderId, String productId, int requestedQuantity) {
         int totalAttempts = 3;
         for (int attempt = 1; attempt <= totalAttempts; attempt++) {
@@ -86,7 +72,7 @@ public class OrderEventConsumer {
             Row productInfo = getProductById(productId);
             if (productInfo == null) {
                 log.warn("Product ID does not exist in inventory : productId={}", productId);
-                updateReservationsStatus(orderId, CassandraConstants.REJECTED_INVALID_PRODUCT);
+                updateReservationStatus(orderId, CassandraConstants.REJECTED_INVALID_PRODUCT);
                 return ReservationOutcome.REJECTED_INVALID_PRODUCT;
             }
 
@@ -97,20 +83,20 @@ public class OrderEventConsumer {
                 log.warn("INSUFFICIENT_INVENTORY FOR ORDER_ID={}: Requested={}, Available={}", orderId,
                         requestedQuantity,
                         oldAvailable);
-                updateReservationsStatus(orderId, CassandraConstants.REJECTED_INSUFFICIENT_INVENTORY);
+                updateReservationStatus(orderId, CassandraConstants.REJECTED_INSUFFICIENT_INVENTORY);
                 return ReservationOutcome.REJECTED_INSUFFICIENT_INVENTORY;
             }
 
             boolean applied = reserveInventory(productId, oldAvailable, oldReserved, requestedQuantity);
             if (applied) {
-                updateReservationsStatus(orderId, CassandraConstants.RESERVED);
-                updateReservationsQuantity(orderId, requestedQuantity);
+                updateReservationStatus(orderId, CassandraConstants.RESERVED);
+                updateReservationQuantity(orderId, requestedQuantity);
                 return ReservationOutcome.RESERVED;
             }
         }
         log.warn("Reservation attempts faild after {} attempts for product={} | order={}", totalAttempts, productId,
                 orderId);
-        updateReservationsStatus(orderId, CassandraConstants.REJECTED_ATTEMPTS);
+        updateReservationStatus(orderId, CassandraConstants.REJECTED_ATTEMPTS);
         return ReservationOutcome.REJECTED_FAILED_ATTEMPTS;
     }
 
@@ -130,13 +116,15 @@ public class OrderEventConsumer {
         return row != null && Boolean.TRUE.equals(row.getBoolean("[applied]"));
     }
 
-    private void updateReservationsStatus(String orderId, String status) {
-        BoundStatement statement = setReservationStatusStmt.bind(status, orderId);
-        session.execute(statement);
+    private boolean tryClaimOrder(String orderId, String productId, int requestedQuantity, Instant occurredAt) {
+        return reservationRepository.claimReservation(orderId, productId, requestedQuantity, occurredAt);
     }
 
-    private void updateReservationsQuantity(String orderId, int quantity) {
-        BoundStatement statement = setReservationQuantityStmt.bind(quantity, orderId);
-        session.execute(statement);
+    private void updateReservationQuantity(String orderId, int quantity) {
+        reservationRepository.updateReservationQuantity(orderId, quantity);
+    }
+
+    private void updateReservationStatus(String orderId, String status) {
+        reservationRepository.updateReservationStatus(orderId, status);
     }
 }
