@@ -47,6 +47,7 @@ public class OrderService {
      */
     public Order createOrder(CreateOrderRequest request) {
 
+        log.info("Request accepted for product={}", request.getProductId());
         Order currOrder = new Order(request.getProductId(), request.getQuantity());
         OrderCreatedEvent orderCreatedEvent = new OrderCreatedEvent(
                 currOrder.getId(),

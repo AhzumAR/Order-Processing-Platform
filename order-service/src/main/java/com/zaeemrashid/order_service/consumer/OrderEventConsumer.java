@@ -64,7 +64,7 @@ public class OrderEventConsumer {
     private ReservationOutcome processReservation(String orderId, String productId, int requestedQuantity) {
         int totalAttempts = 3;
         for (int attempt = 1; attempt <= totalAttempts; attempt++) {
-            log.info("Reserving order attempt={} for order={}", attempt, orderId);
+            log.debug("Reserving order attempt={} for order={}", attempt, orderId);
 
             Optional<InventorySnapshot> productOpt = getProductById(productId);
             if (productOpt.isEmpty()) {
