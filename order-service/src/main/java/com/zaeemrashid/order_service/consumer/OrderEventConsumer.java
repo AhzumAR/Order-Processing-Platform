@@ -8,12 +8,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
-import com.datastax.oss.driver.api.core.cql.Row;
 import com.zaeemrashid.order_service.constants.CassandraConstants;
 import com.zaeemrashid.order_service.constants.KafkaConstants;
 import com.zaeemrashid.order_service.dto.ReservationOutcome;
 import com.zaeemrashid.order_service.event.OrderCreatedEvent;
 import com.zaeemrashid.order_service.repository.InventoryRepository;
+import com.zaeemrashid.order_service.repository.OrderRepository;
 import com.zaeemrashid.order_service.repository.ReservationRepository;
 import com.zaeemrashid.order_service.repository.projection.InventorySnapshot;
 
@@ -26,12 +26,15 @@ public class OrderEventConsumer {
 
     private final ReservationRepository reservationRepository;
     private final InventoryRepository inventoryRepository;
+    private final OrderRepository orderRepository;
 
     private static final Logger log = LoggerFactory.getLogger(OrderEventConsumer.class);
 
-    public OrderEventConsumer(ReservationRepository reservationRepository, InventoryRepository inventoryRepository) {
+    public OrderEventConsumer(ReservationRepository reservationRepository, InventoryRepository inventoryRepository,
+            OrderRepository oRepository) {
         this.reservationRepository = reservationRepository;
         this.inventoryRepository = inventoryRepository;
+        this.orderRepository = oRepository;
     }
 
     /**
@@ -67,6 +70,7 @@ public class OrderEventConsumer {
             if (productOpt.isEmpty()) {
                 log.warn("Product ID does not exist in inventory : productId={}", productId);
                 updateReservationStatus(orderId, CassandraConstants.REJECTED_INVALID_PRODUCT);
+                updateOrderStatus(orderId, CassandraConstants.REJECTED);
                 return ReservationOutcome.REJECTED_INVALID_PRODUCT;
             }
 
@@ -79,12 +83,14 @@ public class OrderEventConsumer {
                         requestedQuantity,
                         oldAvailable);
                 updateReservationStatus(orderId, CassandraConstants.REJECTED_INSUFFICIENT_INVENTORY);
+                updateOrderStatus(orderId, CassandraConstants.REJECTED);
                 return ReservationOutcome.REJECTED_INSUFFICIENT_INVENTORY;
             }
 
             boolean applied = reserveInventory(productId, oldAvailable, oldReserved, requestedQuantity);
             if (applied) {
                 updateReservationStatus(orderId, CassandraConstants.RESERVED);
+                updateOrderStatus(orderId, CassandraConstants.RESERVED);
                 updateReservationQuantity(orderId, requestedQuantity);
                 return ReservationOutcome.RESERVED;
             }
@@ -92,6 +98,7 @@ public class OrderEventConsumer {
         log.warn("Reservation attempts failed after {} attempts for product={} | order={}", totalAttempts, productId,
                 orderId);
         updateReservationStatus(orderId, CassandraConstants.REJECTED_ATTEMPTS);
+        updateOrderStatus(orderId, CassandraConstants.REJECTED);
         return ReservationOutcome.REJECTED_FAILED_ATTEMPTS;
     }
 
@@ -116,5 +123,9 @@ public class OrderEventConsumer {
 
     private void updateReservationStatus(String orderId, String status) {
         reservationRepository.updateReservationStatus(orderId, status);
+    }
+
+    private void updateOrderStatus(String orderId, String status) {
+        orderRepository.updateOrderStatus(orderId, status);
     }
 }

@@ -35,4 +35,13 @@ public class CassandraQueries {
                         "updated_at = toTimestamp(now()) " +
                         "WHERE product_id = ? " +
                         "IF available_quantity = ? AND reserved_quantity = ?";
+
+        public static final String SELECT_ORDER_BY_ID = "SELECT * FROM order_processing.orders_by_id WHERE order_id = ?";
+
+        public static final String UPDATE_ORDER_STATUS = "UPDATE order_processing.orders_by_id " + "SET status = ?, "
+                        + "updated_at = toTimestamp(now()) " + "WHERE order_id = ?";
+
+        public static final String INSERT_ORDER = "INSERT INTO order_processing.orders_by_id "
+                        + "(order_id, created_at, product_id, quantity, status, updated_at) "
+                        + "VALUES (?, ?, ?, ?, ?, toTimestamp(now())) IF NOT EXISTS";
 }

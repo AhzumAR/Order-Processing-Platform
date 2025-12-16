@@ -7,12 +7,17 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import com.zaeemrashid.order_service.constants.CassandraConstants;
 import com.zaeemrashid.order_service.dto.CreateOrderRequest;
 import com.zaeemrashid.order_service.event.OrderCreatedEvent;
 import com.zaeemrashid.order_service.model.Order;
 import com.zaeemrashid.order_service.producer.OrderEventProducer;
+import com.zaeemrashid.order_service.repository.OrderRepository;
+import com.zaeemrashid.order_service.repository.projection.OrderSnapshot;
 
 /**
  * Handles business operations for orders.
@@ -22,9 +27,12 @@ import com.zaeemrashid.order_service.producer.OrderEventProducer;
 public class OrderService {
     private Map<UUID, Order> orders = new ConcurrentHashMap<>();
     private final OrderEventProducer orderProducer;
+    private final OrderRepository orderRepository;
+    private static final Logger log = LoggerFactory.getLogger(OrderService.class);
 
-    public OrderService(OrderEventProducer oProducer) {
+    public OrderService(OrderEventProducer oProducer, OrderRepository oRepository) {
         this.orderProducer = oProducer;
+        this.orderRepository = oRepository;
     }
 
     /**
@@ -40,11 +48,24 @@ public class OrderService {
     public Order createOrder(CreateOrderRequest request) {
 
         Order currOrder = new Order(request.getProductId(), request.getQuantity());
-        orders.put(currOrder.getId(), currOrder);
         OrderCreatedEvent orderCreatedEvent = new OrderCreatedEvent(
                 currOrder.getId(),
                 currOrder.getProductId(),
                 currOrder.getQuantity());
+
+        boolean applied = orderRepository.insertOrder(currOrder.getId().toString(), orderCreatedEvent.occurredAt(),
+                currOrder.getProductId(), currOrder.getQuantity(),
+                CassandraConstants.CREATED);
+
+        if (!applied) {
+            log.warn("FAILED SAVE FOR ORDER={}", currOrder.getId());
+            throw new IllegalStateException("Failed to persist order " + currOrder.getId());
+        }
+        log.info("SUCCESSFUL SAVE FOR ORDER={}", currOrder.getId());
+
+        // temp during migration
+        orders.put(currOrder.getId(), currOrder);
+
         orderProducer.sendOrderCreatedEvent(orderCreatedEvent);
         return currOrder;
     }
@@ -55,8 +76,14 @@ public class OrderService {
      * @param orderId UUID of the order to retrieve.
      * @return Optional containing the ORder if found, otherwise an empty Optional
      */
+    @Deprecated(since = "Introduced persistent storage and no longer need to retieve from map")
     public Optional<Order> getOrder(UUID orderId) {
         return Optional.ofNullable(orders.get(orderId));
+    }
+
+    public Optional<OrderSnapshot> getOrder(String orderId) {
+        Optional<OrderSnapshot> optOrder = orderRepository.getOrderById(orderId);
+        return optOrder;
     }
 
     /**

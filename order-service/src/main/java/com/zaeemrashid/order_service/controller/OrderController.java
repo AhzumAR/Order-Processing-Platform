@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.zaeemrashid.order_service.dto.CreateOrderRequest;
 import com.zaeemrashid.order_service.model.Order;
+import com.zaeemrashid.order_service.repository.projection.OrderSnapshot;
 import com.zaeemrashid.order_service.service.OrderService;
 
 /**
@@ -39,9 +40,12 @@ public class OrderController {
      */
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody CreateOrderRequest request) {
-
-        Order createdOrder = orderService.createOrder(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdOrder);
+        try {
+            Order createdOrder = orderService.createOrder(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(createdOrder);
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).build();
+        }
     }
 
     /**
@@ -52,8 +56,8 @@ public class OrderController {
      *         found
      */
     @GetMapping("/{id}")
-    public ResponseEntity<Order> getOrder(@PathVariable("id") UUID orderId) {
-        Optional<Order> retrievedOrder = orderService.getOrder(orderId);
+    public ResponseEntity<OrderSnapshot> getOrder(@PathVariable("id") UUID orderId) {
+        Optional<OrderSnapshot> retrievedOrder = orderService.getOrder(orderId.toString());
 
         if (retrievedOrder.isPresent()) {
             return ResponseEntity.status(HttpStatus.OK).body(retrievedOrder.get());
