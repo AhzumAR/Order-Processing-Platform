@@ -1,0 +1,701 @@
+2026-03-22T16:58:20.761-05:00  INFO 75340 --- [order-service] [main] c.z.o.OrderServiceApplication            : Starting OrderServiceApplication using Java 21.0.10 with PID 75340 (/home/zaeem/projects/order-processing-platform/order-service/target/classes started by zaeem in /home/zaeem/projects/order-processing-platform)
+2026-03-22T16:58:20.762-05:00  INFO 75340 --- [order-service] [main] c.z.o.OrderServiceApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-03-22T16:58:21.427-05:00  INFO 75340 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Reactive Cassandra repositories in DEFAULT mode.
+2026-03-22T16:58:21.443-05:00  INFO 75340 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 0 Reactive Cassandra repository interfaces.
+2026-03-22T16:58:21.447-05:00  INFO 75340 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Cassandra repositories in DEFAULT mode.
+2026-03-22T16:58:21.451-05:00  INFO 75340 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Cassandra repository interfaces.
+2026-03-22T16:58:21.744-05:00  INFO 75340 --- [order-service] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-22T16:58:21.756-05:00  INFO 75340 --- [order-service] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-22T16:58:21.756-05:00  INFO 75340 --- [order-service] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-03-22T16:58:21.801-05:00  INFO 75340 --- [order-service] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-22T16:58:21.801-05:00  INFO 75340 --- [order-service] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1006 ms
+2026-03-22T16:58:22.142-05:00  INFO 75340 --- [order-service] [main] c.d.o.d.i.core.DefaultMavenCoordinates   : Apache Cassandra Java Driver (org.apache.cassandra:java-driver-core) version 4.19.2
+2026-03-22T16:58:22.240-05:00  INFO 75340 --- [order-service] [main] c.d.o.d.i.c.c.CqlPrepareAsyncProcessor   : Adding handler to invalidate cached prepared statements on type changes
+2026-03-22T16:58:22.477-05:00  INFO 75340 --- [order-service] [s0-admin-0] c.d.oss.driver.internal.core.time.Clock  : Using native clock for microsecond precision
+2026-03-22T16:58:23.266-05:00  INFO 75340 --- [order-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-03-22T16:58:23.338-05:00  INFO 75340 --- [order-service] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-03-22T16:58:23.372-05:00  INFO 75340 --- [order-service] [main] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-order-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = order-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-03-22T16:58:23.416-05:00  INFO 75340 --- [order-service] [main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-22T16:58:23.562-05:00  INFO 75340 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2026-03-22T16:58:23.562-05:00  INFO 75340 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2026-03-22T16:58:23.563-05:00  INFO 75340 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1774216703561
+2026-03-22T16:58:23.573-05:00  INFO 75340 --- [order-service] [main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Subscribed to topic(s): order-created
+2026-03-22T16:58:23.588-05:00  INFO 75340 --- [order-service] [main] c.z.o.OrderServiceApplication            : Started OrderServiceApplication in 3.196 seconds (process running for 3.55)
+2026-03-22T16:58:23.731-05:00  INFO 75340 --- [order-service] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-22T16:58:23.732-05:00  INFO 75340 --- [order-service] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-22T16:58:23.733-05:00  INFO 75340 --- [order-service] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-22T16:58:23.851-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-03-22T16:58:23.852-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-03-22T16:58:23.853-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+2026-03-22T16:58:23.863-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: need to re-join with the given member-id: consumer-order-service-group-1-fd328560-8f2b-4b42-b725-7cfe7d4df946
+2026-03-22T16:58:23.864-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+2026-03-22T16:58:26.866-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully joined group with generation Generation{generationId=37, memberId='consumer-order-service-group-1-fd328560-8f2b-4b42-b725-7cfe7d4df946', protocol='range'}
+2026-03-22T16:58:26.870-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Finished assignment for group at generation 37: {consumer-order-service-group-1-fd328560-8f2b-4b42-b725-7cfe7d4df946=Assignment(partitions=[order-created-0])}
+2026-03-22T16:58:26.874-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully synced group in generation Generation{generationId=37, memberId='consumer-order-service-group-1-fd328560-8f2b-4b42-b725-7cfe7d4df946', protocol='range'}
+2026-03-22T16:58:26.875-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Notifying assignor about the new Assignment(partitions=[order-created-0])
+2026-03-22T16:58:26.876-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Adding newly assigned partitions: order-created-0
+2026-03-22T16:58:26.883-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition order-created-0 to the committed offset FetchPosition{offset=140, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=10}}
+2026-03-22T16:58:26.884-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: partitions assigned: [order-created-0]
+2026-03-22T17:16:46.064-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Revoke previously assigned partitions order-created-0
+2026-03-22T17:16:46.066-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: partitions revoked: [order-created-0]
+2026-03-22T17:16:46.067-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Member consumer-order-service-group-1-fd328560-8f2b-4b42-b725-7cfe7d4df946 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+2026-03-22T17:16:46.068-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-03-22T17:16:46.068-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-03-22T17:16:46.068-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Unsubscribed all topics or patterns and assigned partitions
+2026-03-22T17:16:46.070-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-03-22T17:16:46.071-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-03-22T17:16:46.187-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-03-22T17:16:46.188-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-03-22T17:16:46.188-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-03-22T17:16:46.188-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-03-22T17:16:46.199-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-order-service-group-1 unregistered
+2026-03-22T17:16:46.201-05:00  INFO 75340 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: Consumer stopped
+2026-03-22T17:16:46.203-05:00  INFO 75340 --- [order-service] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-22T17:16:46.215-05:00  INFO 75340 --- [order-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-03-22T17:16:49.175-05:00  INFO 83080 --- [order-service] [main] c.z.o.OrderServiceApplication            : Starting OrderServiceApplication using Java 21.0.10 with PID 83080 (/home/zaeem/projects/order-processing-platform/order-service/target/classes started by zaeem in /home/zaeem/projects/order-processing-platform)
+2026-03-22T17:16:49.176-05:00  INFO 83080 --- [order-service] [main] c.z.o.OrderServiceApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-03-22T17:16:49.983-05:00  INFO 83080 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Reactive Cassandra repositories in DEFAULT mode.
+2026-03-22T17:16:50.005-05:00  INFO 83080 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 0 Reactive Cassandra repository interfaces.
+2026-03-22T17:16:50.012-05:00  INFO 83080 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Cassandra repositories in DEFAULT mode.
+2026-03-22T17:16:50.018-05:00  INFO 83080 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Cassandra repository interfaces.
+2026-03-22T17:16:50.361-05:00  INFO 83080 --- [order-service] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-22T17:16:50.375-05:00  INFO 83080 --- [order-service] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-22T17:16:50.376-05:00  INFO 83080 --- [order-service] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-03-22T17:16:50.442-05:00  INFO 83080 --- [order-service] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-22T17:16:50.442-05:00  INFO 83080 --- [order-service] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1227 ms
+2026-03-22T17:16:50.833-05:00  INFO 83080 --- [order-service] [main] c.d.o.d.i.core.DefaultMavenCoordinates   : Apache Cassandra Java Driver (org.apache.cassandra:java-driver-core) version 4.19.2
+2026-03-22T17:16:50.949-05:00  INFO 83080 --- [order-service] [main] c.d.o.d.i.c.c.CqlPrepareAsyncProcessor   : Adding handler to invalidate cached prepared statements on type changes
+2026-03-22T17:16:51.219-05:00  INFO 83080 --- [order-service] [s0-admin-0] c.d.oss.driver.internal.core.time.Clock  : Using native clock for microsecond precision
+2026-03-22T17:16:52.165-05:00  INFO 83080 --- [order-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-03-22T17:16:52.244-05:00  INFO 83080 --- [order-service] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-03-22T17:16:52.279-05:00  INFO 83080 --- [order-service] [main] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-order-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = order-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-03-22T17:16:52.322-05:00  INFO 83080 --- [order-service] [main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-22T17:16:52.494-05:00  INFO 83080 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2026-03-22T17:16:52.494-05:00  INFO 83080 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2026-03-22T17:16:52.494-05:00  INFO 83080 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1774217812493
+2026-03-22T17:16:52.509-05:00  INFO 83080 --- [order-service] [main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Subscribed to topic(s): order-created
+2026-03-22T17:16:52.534-05:00  INFO 83080 --- [order-service] [main] c.z.o.OrderServiceApplication            : Started OrderServiceApplication in 3.793 seconds (process running for 4.176)
+2026-03-22T17:16:52.658-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-22T17:16:52.659-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-22T17:16:52.660-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-22T17:16:52.846-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-03-22T17:16:52.847-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-03-22T17:16:52.850-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+2026-03-22T17:16:52.863-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: need to re-join with the given member-id: consumer-order-service-group-1-40a006ad-6d9d-4e27-bdca-4bd5f60ff918
+2026-03-22T17:16:52.864-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+2026-03-22T17:16:55.867-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully joined group with generation Generation{generationId=39, memberId='consumer-order-service-group-1-40a006ad-6d9d-4e27-bdca-4bd5f60ff918', protocol='range'}
+2026-03-22T17:16:55.873-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Finished assignment for group at generation 39: {consumer-order-service-group-1-40a006ad-6d9d-4e27-bdca-4bd5f60ff918=Assignment(partitions=[order-created-0])}
+2026-03-22T17:16:55.877-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully synced group in generation Generation{generationId=39, memberId='consumer-order-service-group-1-40a006ad-6d9d-4e27-bdca-4bd5f60ff918', protocol='range'}
+2026-03-22T17:16:55.878-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Notifying assignor about the new Assignment(partitions=[order-created-0])
+2026-03-22T17:16:55.879-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Adding newly assigned partitions: order-created-0
+2026-03-22T17:16:55.891-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition order-created-0 to the committed offset FetchPosition{offset=140, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=10}}
+2026-03-22T17:16:55.892-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: partitions assigned: [order-created-0]
+2026-03-22T17:20:35.267-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] c.z.order_service.service.OrderService   : Request accepted for product=PEN-001
+2026-03-22T17:20:35.295-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] c.z.order_service.service.OrderService   : SUCCESSFUL SAVE FOR ORDER=2ecc818f-7600-42a2-9502-3e3c41bd28ec
+2026-03-22T17:20:35.304-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = order-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-03-22T17:20:35.305-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-22T17:20:35.319-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=order-service-producer-1] Instantiated an idempotent producer.
+2026-03-22T17:20:35.332-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2026-03-22T17:20:35.332-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2026-03-22T17:20:35.332-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1774218035332
+2026-03-22T17:20:35.337-05:00  INFO 83080 --- [order-service] [kafka-producer-network-thread | order-service-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-03-22T17:20:35.340-05:00  INFO 83080 --- [order-service] [kafka-producer-network-thread | order-service-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=order-service-producer-1] ProducerId set to 3004 with epoch 0
+2026-03-22T17:20:35.363-05:00  INFO 83080 --- [order-service] [http-nio-8080-exec-10] c.z.o.producer.OrderEventProducer        : OrderEvent for Order=2ecc818f-7600-42a2-9502-3e3c41bd28ec published to order-created topic
+2026-03-22T17:20:35.396-05:00  WARN 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] c.z.o.consumer.OrderEventConsumer        : Product ID does not exist in inventory : productId=PEN-001
+2026-03-22T17:20:35.401-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] c.z.o.consumer.OrderEventConsumer        : ORDER OUTCOME : REJECTED_INVALID_PRODUCT
+2026-03-22T17:21:43.943-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Revoke previously assigned partitions order-created-0
+2026-03-22T17:21:43.943-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: partitions revoked: [order-created-0]
+2026-03-22T17:21:43.944-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Member consumer-order-service-group-1-40a006ad-6d9d-4e27-bdca-4bd5f60ff918 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+2026-03-22T17:21:43.944-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-03-22T17:21:43.944-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-03-22T17:21:43.945-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Unsubscribed all topics or patterns and assigned partitions
+2026-03-22T17:21:43.946-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-03-22T17:21:43.947-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-03-22T17:21:44.136-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-03-22T17:21:44.137-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-03-22T17:21:44.137-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-03-22T17:21:44.137-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-03-22T17:21:44.142-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-order-service-group-1 unregistered
+2026-03-22T17:21:44.144-05:00  INFO 83080 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: Consumer stopped
+2026-03-22T17:21:44.146-05:00  INFO 83080 --- [order-service] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-22T17:21:44.153-05:00  INFO 83080 --- [order-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-03-22T17:21:44.155-05:00  INFO 83080 --- [order-service] [SpringApplicationShutdownHook] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=order-service-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2026-03-22T17:21:44.159-05:00  INFO 83080 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-03-22T17:21:44.160-05:00  INFO 83080 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-03-22T17:21:44.160-05:00  INFO 83080 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-03-22T17:21:44.160-05:00  INFO 83080 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-03-22T17:21:44.160-05:00  INFO 83080 --- [order-service] [SpringApplicationShutdownHook] o.a.kafka.common.utils.AppInfoParser     : App info kafka.producer for order-service-producer-1 unregistered
+2026-03-22T17:21:49.153-05:00  INFO 85577 --- [order-service] [main] c.z.o.OrderServiceApplication            : Starting OrderServiceApplication using Java 21.0.10 with PID 85577 (/home/zaeem/projects/order-processing-platform/order-service/target/classes started by zaeem in /home/zaeem/projects/order-processing-platform)
+2026-03-22T17:21:49.155-05:00  INFO 85577 --- [order-service] [main] c.z.o.OrderServiceApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-03-22T17:21:49.955-05:00  INFO 85577 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Reactive Cassandra repositories in DEFAULT mode.
+2026-03-22T17:21:49.972-05:00  INFO 85577 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 11 ms. Found 0 Reactive Cassandra repository interfaces.
+2026-03-22T17:21:49.977-05:00  INFO 85577 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Cassandra repositories in DEFAULT mode.
+2026-03-22T17:21:49.982-05:00  INFO 85577 --- [order-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Cassandra repository interfaces.
+2026-03-22T17:21:50.302-05:00  INFO 85577 --- [order-service] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-22T17:21:50.312-05:00  INFO 85577 --- [order-service] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-22T17:21:50.313-05:00  INFO 85577 --- [order-service] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-03-22T17:21:50.367-05:00  INFO 85577 --- [order-service] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-22T17:21:50.368-05:00  INFO 85577 --- [order-service] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1176 ms
+2026-03-22T17:21:50.743-05:00  INFO 85577 --- [order-service] [main] c.d.o.d.i.core.DefaultMavenCoordinates   : Apache Cassandra Java Driver (org.apache.cassandra:java-driver-core) version 4.19.2
+2026-03-22T17:21:50.857-05:00  INFO 85577 --- [order-service] [main] c.d.o.d.i.c.c.CqlPrepareAsyncProcessor   : Adding handler to invalidate cached prepared statements on type changes
+2026-03-22T17:21:51.113-05:00  INFO 85577 --- [order-service] [s0-admin-0] c.d.oss.driver.internal.core.time.Clock  : Using native clock for microsecond precision
+2026-03-22T17:21:52.011-05:00  INFO 85577 --- [order-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-03-22T17:21:52.088-05:00  INFO 85577 --- [order-service] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-03-22T17:21:52.125-05:00  INFO 85577 --- [order-service] [main] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-order-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = order-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-03-22T17:21:52.171-05:00  INFO 85577 --- [order-service] [main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-22T17:21:52.202-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-22T17:21:52.203-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-22T17:21:52.205-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-03-22T17:21:52.346-05:00  INFO 85577 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2026-03-22T17:21:52.346-05:00  INFO 85577 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2026-03-22T17:21:52.347-05:00  INFO 85577 --- [order-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1774218112345
+2026-03-22T17:21:52.359-05:00  INFO 85577 --- [order-service] [main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Subscribed to topic(s): order-created
+2026-03-22T17:21:52.375-05:00  INFO 85577 --- [order-service] [main] c.z.o.OrderServiceApplication            : Started OrderServiceApplication in 3.657 seconds (process running for 3.975)
+2026-03-22T17:21:52.628-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-03-22T17:21:52.629-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-03-22T17:21:52.631-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+2026-03-22T17:21:52.643-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: need to re-join with the given member-id: consumer-order-service-group-1-2508461b-31f0-4a88-a60c-57b849fcab06
+2026-03-22T17:21:52.643-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+2026-03-22T17:21:55.645-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully joined group with generation Generation{generationId=41, memberId='consumer-order-service-group-1-2508461b-31f0-4a88-a60c-57b849fcab06', protocol='range'}
+2026-03-22T17:21:55.649-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Finished assignment for group at generation 41: {consumer-order-service-group-1-2508461b-31f0-4a88-a60c-57b849fcab06=Assignment(partitions=[order-created-0])}
+2026-03-22T17:21:55.653-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully synced group in generation Generation{generationId=41, memberId='consumer-order-service-group-1-2508461b-31f0-4a88-a60c-57b849fcab06', protocol='range'}
+2026-03-22T17:21:55.653-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Notifying assignor about the new Assignment(partitions=[order-created-0])
+2026-03-22T17:21:55.655-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Adding newly assigned partitions: order-created-0
+2026-03-22T17:21:55.661-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition order-created-0 to the committed offset FetchPosition{offset=141, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=10}}
+2026-03-22T17:21:55.662-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: partitions assigned: [order-created-0]
+2026-03-22T17:24:59.244-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] c.z.order_service.service.OrderService   : Request accepted for product=PEN-001
+2026-03-22T17:24:59.266-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] c.z.order_service.service.OrderService   : SUCCESSFUL SAVE FOR ORDER=ee080d9e-dd0f-458b-b795-0e2368d0f674
+2026-03-22T17:24:59.275-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = order-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-03-22T17:24:59.277-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-22T17:24:59.290-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=order-service-producer-1] Instantiated an idempotent producer.
+2026-03-22T17:24:59.301-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2026-03-22T17:24:59.302-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2026-03-22T17:24:59.302-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1774218299301
+2026-03-22T17:24:59.306-05:00  INFO 85577 --- [order-service] [kafka-producer-network-thread | order-service-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-03-22T17:24:59.308-05:00  INFO 85577 --- [order-service] [kafka-producer-network-thread | order-service-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=order-service-producer-1] ProducerId set to 3005 with epoch 0
+2026-03-22T17:24:59.329-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-5] c.z.o.producer.OrderEventProducer        : OrderEvent for Order=ee080d9e-dd0f-458b-b795-0e2368d0f674 published to order-created topic
+2026-03-22T17:24:59.360-05:00  WARN 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] c.z.o.consumer.OrderEventConsumer        : Product ID does not exist in inventory : productId=PEN-001
+2026-03-22T17:24:59.364-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] c.z.o.consumer.OrderEventConsumer        : ORDER OUTCOME : REJECTED_INVALID_PRODUCT
+2026-03-22T17:26:44.546-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-2] c.z.order_service.service.OrderService   : Request accepted for product=P-RED-SHOE
+2026-03-22T17:26:44.553-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-2] c.z.order_service.service.OrderService   : SUCCESSFUL SAVE FOR ORDER=cdc4d5c9-410b-4a5c-94e1-d03b37989a65
+2026-03-22T17:26:44.554-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-2] c.z.o.producer.OrderEventProducer        : OrderEvent for Order=cdc4d5c9-410b-4a5c-94e1-d03b37989a65 published to order-created topic
+2026-03-22T17:26:44.582-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] c.z.o.consumer.OrderEventConsumer        : ORDER OUTCOME : RESERVED
+2026-03-22T17:30:17.965-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-2] c.z.order_service.service.OrderService   : Request accepted for product=P-RED-SHOE
+2026-03-22T17:30:17.971-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-2] c.z.order_service.service.OrderService   : SUCCESSFUL SAVE FOR ORDER=458a4ff2-b790-4465-8674-530a3e049577
+2026-03-22T17:30:17.972-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-2] c.z.o.producer.OrderEventProducer        : OrderEvent for Order=458a4ff2-b790-4465-8674-530a3e049577 published to order-created topic
+2026-03-22T17:30:17.992-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] c.z.o.consumer.OrderEventConsumer        : ORDER OUTCOME : RESERVED
+2026-03-22T17:30:23.963-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-8] c.z.order_service.service.OrderService   : Request accepted for product=P-RED-SHOE
+2026-03-22T17:30:23.968-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-8] c.z.order_service.service.OrderService   : SUCCESSFUL SAVE FOR ORDER=09912db8-7a0c-4b26-8aff-03f83e4653a4
+2026-03-22T17:30:23.969-05:00  INFO 85577 --- [order-service] [http-nio-8080-exec-8] c.z.o.producer.OrderEventProducer        : OrderEvent for Order=09912db8-7a0c-4b26-8aff-03f83e4653a4 published to order-created topic
+2026-03-22T17:30:23.990-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] c.z.o.consumer.OrderEventConsumer        : ORDER OUTCOME : RESERVED
+2026-03-22T17:33:31.695-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Revoke previously assigned partitions order-created-0
+2026-03-22T17:33:31.696-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: partitions revoked: [order-created-0]
+2026-03-22T17:33:31.696-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Member consumer-order-service-group-1-2508461b-31f0-4a88-a60c-57b849fcab06 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+2026-03-22T17:33:31.697-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-03-22T17:33:31.697-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-03-22T17:33:31.697-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Unsubscribed all topics or patterns and assigned partitions
+2026-03-22T17:33:31.699-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-03-22T17:33:31.699-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-03-22T17:33:31.703-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-03-22T17:33:31.703-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-03-22T17:33:31.703-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-03-22T17:33:31.704-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-03-22T17:33:31.711-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-order-service-group-1 unregistered
+2026-03-22T17:33:31.713-05:00  INFO 85577 --- [order-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: Consumer stopped
+2026-03-22T17:33:31.716-05:00  INFO 85577 --- [order-service] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-22T17:33:31.724-05:00  INFO 85577 --- [order-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-03-22T17:33:31.726-05:00  INFO 85577 --- [order-service] [SpringApplicationShutdownHook] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=order-service-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2026-03-22T17:33:31.732-05:00  INFO 85577 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-03-22T17:33:31.732-05:00  INFO 85577 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-03-22T17:33:31.732-05:00  INFO 85577 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-03-22T17:33:31.733-05:00  INFO 85577 --- [order-service] [SpringApplicationShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-03-22T17:33:31.733-05:00  INFO 85577 --- [order-service] [SpringApplicationShutdownHook] o.a.kafka.common.utils.AppInfoParser     : App info kafka.producer for order-service-producer-1 unregistered
