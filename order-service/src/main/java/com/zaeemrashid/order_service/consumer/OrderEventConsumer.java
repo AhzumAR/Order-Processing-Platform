@@ -17,6 +17,9 @@ import com.zaeemrashid.order_service.repository.OrderRepository;
 import com.zaeemrashid.order_service.repository.ReservationRepository;
 import com.zaeemrashid.order_service.repository.projection.InventorySnapshot;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
+
 /**
  * Consumes order-created events published to Kafka.
  * Currently logs the received event payload.
@@ -27,14 +30,20 @@ public class OrderEventConsumer {
     private final ReservationRepository reservationRepository;
     private final InventoryRepository inventoryRepository;
     private final OrderRepository orderRepository;
+    private final MeterRegistry meterRegistry;
+    private final Timer reservationProcessingTimer;
 
     private static final Logger log = LoggerFactory.getLogger(OrderEventConsumer.class);
 
     public OrderEventConsumer(ReservationRepository reservationRepository, InventoryRepository inventoryRepository,
-            OrderRepository oRepository) {
+            OrderRepository oRepository, MeterRegistry meterRegistry) {
         this.reservationRepository = reservationRepository;
         this.inventoryRepository = inventoryRepository;
         this.orderRepository = oRepository;
+        this.meterRegistry = meterRegistry;
+        this.reservationProcessingTimer = Timer.builder("order_reservation_processing_duration_seconds")
+                .description("Time spent processing reservation outcomes")
+                .register(meterRegistry);
     }
 
     /**
@@ -57,7 +66,8 @@ public class OrderEventConsumer {
             return;
         }
         // claimOrder(orderId, productId, requestedQuantity);
-        ReservationOutcome outcome = processReservation(orderId, productId, requestedQuantity);
+        ReservationOutcome outcome = reservationProcessingTimer.record(
+                () -> processReservation(orderId, productId, requestedQuantity));
         log.info("ORDER OUTCOME : {}", outcome);
     }
 
@@ -71,6 +81,7 @@ public class OrderEventConsumer {
                 log.warn("Product ID does not exist in inventory : productId={}", productId);
                 updateReservationStatus(orderId, CassandraConstants.REJECTED_INVALID_PRODUCT);
                 updateOrderStatus(orderId, CassandraConstants.REJECTED);
+                incrementOutcomeMetric(ReservationOutcome.REJECTED_INVALID_PRODUCT);
                 return ReservationOutcome.REJECTED_INVALID_PRODUCT;
             }
 
@@ -84,6 +95,7 @@ public class OrderEventConsumer {
                         oldAvailable);
                 updateReservationStatus(orderId, CassandraConstants.REJECTED_INSUFFICIENT_INVENTORY);
                 updateOrderStatus(orderId, CassandraConstants.REJECTED);
+                incrementOutcomeMetric(ReservationOutcome.REJECTED_INSUFFICIENT_INVENTORY);
                 return ReservationOutcome.REJECTED_INSUFFICIENT_INVENTORY;
             }
 
@@ -92,6 +104,7 @@ public class OrderEventConsumer {
                 updateReservationStatus(orderId, CassandraConstants.RESERVED);
                 updateOrderStatus(orderId, CassandraConstants.RESERVED);
                 updateReservationQuantity(orderId, requestedQuantity);
+                incrementOutcomeMetric(ReservationOutcome.RESERVED);
                 return ReservationOutcome.RESERVED;
             }
         }
@@ -99,7 +112,16 @@ public class OrderEventConsumer {
                 orderId);
         updateReservationStatus(orderId, CassandraConstants.REJECTED_ATTEMPTS);
         updateOrderStatus(orderId, CassandraConstants.REJECTED);
+        incrementOutcomeMetric(ReservationOutcome.REJECTED_FAILED_ATTEMPTS);
         return ReservationOutcome.REJECTED_FAILED_ATTEMPTS;
+    }
+
+    private void incrementOutcomeMetric(ReservationOutcome outcome) {
+        meterRegistry.counter(
+                "order_reservation_outcome_total",
+                "outcome",
+                outcome.name().toLowerCase())
+                .increment();
     }
 
     private Optional<InventorySnapshot> getProductById(String productId) {

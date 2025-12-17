@@ -1,4 +1,5 @@
 services:
+
   kafka:
     image: apache/kafka:3.9.0
     container_name: kafka
@@ -22,6 +23,26 @@ services:
       - "9042:9042"
     volumes:
       - cassandra-data:/var/lib/cassandra
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./order-service/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
 
 volumes:
   cassandra-data:

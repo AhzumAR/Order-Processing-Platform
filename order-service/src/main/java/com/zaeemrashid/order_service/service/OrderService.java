@@ -19,6 +19,9 @@ import com.zaeemrashid.order_service.producer.OrderEventProducer;
 import com.zaeemrashid.order_service.repository.OrderRepository;
 import com.zaeemrashid.order_service.repository.projection.OrderSnapshot;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+
 /**
  * Handles business operations for orders.
  * Stores orders in an in-memory map and publishes order-created events.
@@ -29,10 +32,14 @@ public class OrderService {
     private final OrderEventProducer orderProducer;
     private final OrderRepository orderRepository;
     private static final Logger log = LoggerFactory.getLogger(OrderService.class);
+    private final Counter ordersCreatedCounter;
 
-    public OrderService(OrderEventProducer oProducer, OrderRepository oRepository) {
+    public OrderService(OrderEventProducer oProducer, OrderRepository oRepository, MeterRegistry meterRegistry) {
         this.orderProducer = oProducer;
         this.orderRepository = oRepository;
+        this.ordersCreatedCounter = Counter.builder("orders_created_total")
+                .description("Total number of successfully created orders")
+                .register(meterRegistry);
     }
 
     /**
@@ -63,10 +70,9 @@ public class OrderService {
             throw new IllegalStateException("Failed to persist order " + currOrder.getId());
         }
         log.info("SUCCESSFUL SAVE FOR ORDER={}", currOrder.getId());
-
+        ordersCreatedCounter.increment();
         // temp during migration
         orders.put(currOrder.getId(), currOrder);
-
         orderProducer.sendOrderCreatedEvent(orderCreatedEvent);
         return currOrder;
     }
